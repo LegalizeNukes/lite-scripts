@@ -26,6 +26,8 @@ Install the corresponding `.user.js` file in your userscript manager. Keep the u
 | `PIP & Background Playback.user.js` | Restores background playback and improves native Picture-in-Picture handling on mobile Safari. | — |
 | `Redirect Google Maps.user.js` | Opens coordinate-based Google Maps links in Apple Maps. | — |
 | `Redirect Instagram.user.js` | Redirects Instagram pages to Imginn. | — |
+| `Redirect Reddit.user.js` | Redirects Reddit pages to [SafeReddit](https://safereddit.com), preserving the URL path, query string, and fragment. | — |
+| `Redirect X.user.js` | Redirects X pages to [Nitter](https://nitter.cf), preserving the URL path, query string, and fragment; excludes embedded pages. | — |
 | `TikTok URL Cleaner.user.js` | Removes TikTok URL query parameters for cleaner links. | — |
 | `X-Posed Lite.user.js` | Displays X account-location indicators and optionally filters posts by account location. | [x-account-location-device](https://github.com/xaitax/x-account-location-device) |
 | `YouTube DeArrow Titles Lite.user.js` | Replaces YouTube titles with community-sourced DeArrow titles. | [DeArrow](https://github.com/ajayyy/DeArrow) |
@@ -61,6 +63,8 @@ Scriptlet filenames used by the current filter:
 ```txt
 user-redirect-google-maps.js
 user-redirect-instagram.js
+user-redirect-reddit.js
+user-redirect-x.js
 user-tiktok-url-cleaner.js
 user-youtube-dearrow-titles-lite.js
 user-youtube-return-dislikes-lite.js
@@ -71,12 +75,15 @@ user-bypass-paywalls-lite.js
 
 `Hide Navigation Bars` and `PIP & Background Playback` are not part of the filter block below.
 
+**X redirect vs. X-Posed Lite:** These serve different purposes. `Redirect X` navigates away from X before `X-Posed Lite` can operate, so use one or the other. The filter below keeps `X-Posed Lite` enabled by default; to use the redirect instead, replace its `x.com##+js(user-x-posed-lite.js)` line with `x.com##+js(user-redirect-x.js)`. `Redirect Reddit` is enabled in the filter.
+
 ### Custom filter
 
 ```txt
 ! Scriptlets
 google.com##+js(user-redirect-google-maps.js)
 instagram.com##+js(user-redirect-instagram.js)
+reddit.com##+js(user-redirect-reddit.js)
 tiktok.com##+js(user-tiktok-url-cleaner.js)
 youtube.com##+js(user-youtube-dearrow-titles-lite.js)
 youtube.com##+js(user-youtube-return-dislikes-lite.js)
