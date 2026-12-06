@@ -2,11 +2,11 @@
 
 Lightweight userscripts for common video, social-media, navigation, and reading-site tasks. The collection is intended for userscript managers and, where compatible, Brave Browser custom scriptlets.
 
-The `.user.js` files are the canonical versions in this repository. They can be installed with userscript managers such as Tampermonkey, Violentmonkey, or Greasemonkey. Brave Browser is also supported for the scripts listed in the **Brave Custom Scriptlets** section.
+The `.user.js` files are the canonical versions in this repository. They can be installed with userscript managers such as Tampermonkey, Violentmonkey, or Greasemonkey. Brave Browser is also supported for the scripts listed in the Brave Custom Scriptlets section.
 
-All userscripts in **Lite Scripts** are distributed in minified form. Minification removes unnecessary whitespace and comments and, where appropriate, compacts internal code so the installed scripts stay small and lightweight. This reduces file size and repository clutter and can marginally reduce download and parsing overhead; it is not intended to change script behavior or act as obfuscation.
+All userscripts in Lite Scripts are distributed in minified form. Minification removes unnecessary whitespace and comments and, where appropriate, compacts internal code so the installed scripts stay small and lightweight. This reduces file size and repository clutter and can marginally reduce download and parsing overhead; it is not intended to change script behavior or act as obfuscation.
 
-Userscript metadata and deliberately user-editable configuration, such as the `USER_CONFIG` block in **X-Posed Lite**, remain readable where needed.
+Userscript metadata and deliberately user-editable configuration, such as the `USER_CONFIG` block in X-Posed Lite, remain readable where needed.
 
 > [!WARNING]
 > Always review third-party code before executing it in your browser environment.
@@ -34,22 +34,6 @@ Install the corresponding `.user.js` file in your userscript manager. Keep the u
 | `YouTube Return Dislikes Lite.user.js` | Restores YouTube dislike counts. | [Return YouTube Dislike userscript](https://github.com/Anarios/return-youtube-dislike/raw/main/Extensions/UserScript/Return%20Youtube%20Dislike.user.js) |
 | `YouTube Sponsorblock Lite.user.js` | Automatically skips configured SponsorBlock segments in YouTube videos. | [sb.js](https://github.com/mchangrh/sb.js) |
 
-### Redirect Google Maps
-
-Adapted from the MIT-licensed [Google Maps ↔ Apple Maps Link Converter](https://github.com/steven-panxd/google-apple-maps-converter) by [steven-panxd](https://github.com/steven-panxd).
-
-`Redirect Google Maps.user.js` automatically converts supported Google Maps URLs to Apple Maps links. It supports:
-
-- Locations expressed as decimal coordinates or degrees, minutes, and seconds (DMS), as well as named places and pinned locations.
-- Place and address searches, including nearby searches with a location bias when available.
-- Map views with coordinates and supported zoom levels.
-- Directions with an optional origin, destination, intermediate waypoints, and driving, walking, transit, or cycling modes.
-- Standard and regional Google Maps domains, supported legacy and Maps URL API formats, and Google consent-page URLs containing a supported Maps destination.
-
-The script preserves place names, coordinates, zoom levels, and route details when available in the URL and representable in Apple Maps. It uses `maps://` links for locations, searches, and ordinary directions, and `https://maps.apple.com/directions` for routes with waypoints or cycling directions.
-
-Shortened Google Maps links (`maps.app.goo.gl` and `goo.gl/maps`) are handled after they resolve to a supported Google Maps URL. The script also detects in-page URL changes, avoids repeated redirects to the same recognized destination or route, and ignores embedded frames. Unsupported URLs without usable location or route information are left unchanged; Street View and Google-specific place identifiers are not directly converted.
-
 ### X-Posed Lite preferences
 
 `X-Posed Lite.user.js` has optional settings near the top of the script:
@@ -72,7 +56,7 @@ The community cache uses `GM_xmlhttpRequest`, so it requires a userscript manage
 
 # Brave Custom Scriptlets
 
-Brave's custom-scriptlet system uses the minified script body without the userscript metadata block. Open `brave://settings/shields/filters/`, add the relevant scripts with the exact filenames below, then paste the filter block into **Create Custom Filters**.
+Brave's custom-scriptlet system uses the minified script body without the userscript metadata block. Open `brave://settings/shields/filters/`, add the relevant scripts with the exact filenames below, then paste the filter block into Create Custom Filters.
 
 Scriptlet filenames used by the current filter:
 
@@ -91,9 +75,7 @@ user-bypass-paywalls-lite.js
 
 `Hide Navigation Bars` and `PIP & Background Playback` are not part of the filter block below.
 
-**Google Maps redirect:** The `google.*` filter covers Google’s regional domains, including their Maps and consent subdomains. The script itself checks whether the URL is eligible for redirection. Shortened links are handled after they resolve, so no separate `goo.gl` filter is required.
-
-**X redirect vs. X-Posed Lite:** These serve different purposes. `Redirect X` navigates away from X before `X-Posed Lite` can operate, so use one or the other. The filter below keeps `X-Posed Lite` enabled by default; to use the redirect instead, replace its `x.com##+js(user-x-posed-lite.js)` line with `x.com##+js(user-redirect-x.js)`. `Redirect Reddit` is enabled in the filter.
+X redirect vs. X-Posed Lite: These serve different purposes. `Redirect X` navigates away from X before `X-Posed Lite` can operate, so use one or the other. The filter below keeps `X-Posed Lite` enabled by default; to use the redirect instead, replace its `x.com##+js(user-x-posed-lite.js)` line with `x.com##+js(user-redirect-x.js)`. `Redirect Reddit` is enabled in the filter.
 
 ### Custom filter
 
