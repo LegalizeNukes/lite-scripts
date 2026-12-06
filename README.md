@@ -24,7 +24,7 @@ Install the corresponding `.user.js` file in your userscript manager. Keep the u
 | `Bypass Paywalls Lite.user.js` | Removes or works around paywall barriers on supported sites. | [Bypass Paywalls Clean Filters](https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters) |
 | `Hide Navigation Bars.user.js` | Automatically hides detected fixed or sticky navigation bars after a small scroll on supported sites, while leaving excluded video pages alone. Intended primarily for mobile Safari. | — |
 | `PIP & Background Playback.user.js` | Restores background playback and improves native Picture-in-Picture handling on mobile Safari. | — |
-| `Redirect Google Maps.user.js` | Opens coordinate-based Google Maps links in Apple Maps. | — |
+| `Redirect Google Maps.user.js` | Redirects supported Google Maps locations, searches, map views, and directions to Apple Maps, preserving available place names, coordinates, zoom levels, and route details. | [google-apple-maps-converter](https://github.com/steven-panxd/google-apple-maps-converter) by [steven-panxd](https://github.com/steven-panxd) |
 | `Redirect Instagram.user.js` | Redirects Instagram pages to Imginn. | — |
 | `Redirect Reddit.user.js` | Redirects Reddit pages to [SafeReddit](https://safereddit.com), preserving the URL path, query string, and fragment. | — |
 | `Redirect X.user.js` | Redirects X pages to [Nitter](https://nitter.cf), preserving the URL path, query string, and fragment; excludes embedded pages. | — |
@@ -33,6 +33,22 @@ Install the corresponding `.user.js` file in your userscript manager. Keep the u
 | `YouTube DeArrow Titles Lite.user.js` | Replaces YouTube titles with community-sourced DeArrow titles. | [DeArrow](https://github.com/ajayyy/DeArrow) |
 | `YouTube Return Dislikes Lite.user.js` | Restores YouTube dislike counts. | [Return YouTube Dislike userscript](https://github.com/Anarios/return-youtube-dislike/raw/main/Extensions/UserScript/Return%20Youtube%20Dislike.user.js) |
 | `YouTube Sponsorblock Lite.user.js` | Automatically skips configured SponsorBlock segments in YouTube videos. | [sb.js](https://github.com/mchangrh/sb.js) |
+
+### Redirect Google Maps
+
+Adapted from the MIT-licensed [Google Maps ↔ Apple Maps Link Converter](https://github.com/steven-panxd/google-apple-maps-converter) by [steven-panxd](https://github.com/steven-panxd).
+
+`Redirect Google Maps.user.js` automatically converts supported Google Maps URLs to Apple Maps links. It supports:
+
+- Locations expressed as decimal coordinates or degrees, minutes, and seconds (DMS), as well as named places and pinned locations.
+- Place and address searches, including nearby searches with a location bias when available.
+- Map views with coordinates and supported zoom levels.
+- Directions with an optional origin, destination, intermediate waypoints, and driving, walking, transit, or cycling modes.
+- Standard and regional Google Maps domains, supported legacy and Maps URL API formats, and Google consent-page URLs containing a supported Maps destination.
+
+The script preserves place names, coordinates, zoom levels, and route details when available in the URL and representable in Apple Maps. It uses `maps://` links for locations, searches, and ordinary directions, and `https://maps.apple.com/directions` for routes with waypoints or cycling directions.
+
+Shortened Google Maps links (`maps.app.goo.gl` and `goo.gl/maps`) are handled after they resolve to a supported Google Maps URL. The script also detects in-page URL changes, avoids repeated redirects to the same recognized destination or route, and ignores embedded frames. Unsupported URLs without usable location or route information are left unchanged; Street View and Google-specific place identifiers are not directly converted.
 
 ### X-Posed Lite preferences
 
@@ -75,13 +91,15 @@ user-bypass-paywalls-lite.js
 
 `Hide Navigation Bars` and `PIP & Background Playback` are not part of the filter block below.
 
+**Google Maps redirect:** The `google.*` filter covers Google’s regional domains, including their Maps and consent subdomains. The script itself checks whether the URL is eligible for redirection. Shortened links are handled after they resolve, so no separate `goo.gl` filter is required.
+
 **X redirect vs. X-Posed Lite:** These serve different purposes. `Redirect X` navigates away from X before `X-Posed Lite` can operate, so use one or the other. The filter below keeps `X-Posed Lite` enabled by default; to use the redirect instead, replace its `x.com##+js(user-x-posed-lite.js)` line with `x.com##+js(user-redirect-x.js)`. `Redirect Reddit` is enabled in the filter.
 
 ### Custom filter
 
 ```txt
 ! Scriptlets
-google.com##+js(user-redirect-google-maps.js)
+google.*##+js(user-redirect-google-maps.js)
 instagram.com##+js(user-redirect-instagram.js)
 reddit.com##+js(user-redirect-reddit.js)
 tiktok.com##+js(user-tiktok-url-cleaner.js)
