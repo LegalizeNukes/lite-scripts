@@ -32,7 +32,7 @@ Install the corresponding `.user.js` file in your userscript manager. Keep the u
 | `X-Posed Lite.user.js` | Displays X account-location indicators and optionally filters posts by account location. | [x-account-location-device](https://github.com/xaitax/x-account-location-device) |
 | `YouTube DeArrow Titles Lite.user.js` | Replaces YouTube titles with community-sourced DeArrow titles. | [DeArrow](https://github.com/ajayyy/DeArrow) |
 | `YouTube Return Dislikes Lite.user.js` | Restores YouTube dislike counts. | [Return YouTube Dislike userscript](https://github.com/Anarios/return-youtube-dislike/raw/main/Extensions/UserScript/Return%20Youtube%20Dislike.user.js) |
-| `YouTube Sponsorblock Lite.user.js` | Automatically skips configured SponsorBlock segments in YouTube videos. | [sb.js](https://github.com/mchangrh/sb.js) |
+| `YouTube SponsorBlock Lite.user.js` | Automatically skips configured SponsorBlock segments in YouTube videos. | [sb.js](https://github.com/mchangrh/sb.js) |
 
 ### X-Posed Lite preferences
 
