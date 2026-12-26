@@ -22,6 +22,8 @@ Install the corresponding `.user.js` file in your userscript manager. Keep the u
 | File | Purpose | Adapted from |
 | --- | --- | --- |
 | `Bypass Paywalls Lite.user.js` | Removes or works around paywall barriers on supported sites. | [Bypass Paywalls Clean Filters](https://gitflic.ru/project/magnolia1234/bypass-paywalls-clean-filters) |
+| `Dark Mode Lite.user.js` | Applies a lightweight dark theme with a black background, light text, and dark X embeds, while avoiding direct recoloring of media. | — |
+| `Force Dark Mode.user.js` | Removes explicit light-only color-scheme restrictions so the browser can apply its own native darkening when enabled. | — |
 | `Hide Navigation Bars.user.js` | Automatically hides detected fixed or sticky navigation bars after a small scroll on supported sites, while leaving excluded video pages alone. Intended primarily for mobile Safari. | — |
 | `PIP & Background Playback.user.js` | Restores background playback and improves native Picture-in-Picture handling on mobile Safari. | — |
 | `Redirect Google Maps.user.js` | Redirects supported Google Maps locations, searches, map views, and directions to Apple Maps, preserving available place names, coordinates, zoom levels, and route details. | [google-apple-maps-converter](https://github.com/steven-panxd/google-apple-maps-converter) by [steven-panxd](https://github.com/steven-panxd) |
@@ -71,16 +73,23 @@ user-youtube-return-dislikes-lite.js
 user-youtube-sponsorblock-lite.js
 user-x-posed-lite.js
 user-bypass-paywalls-lite.js
+user-dark-mode-lite.js
+user-force-dark-mode.js
 ```
 
 `Hide Navigation Bars` and `PIP & Background Playback` are not part of the filter block below.
 
 X redirect vs. X-Posed Lite: These serve different purposes. `Redirect X` navigates away from X before `X-Posed Lite` can operate, so use one or the other. The filter below keeps `X-Posed Lite` enabled by default; to use the redirect instead, replace its `x.com##+js(user-x-posed-lite.js)` line with `x.com##+js(user-redirect-x.js)`. `Redirect Reddit` is enabled in the filter.
 
+Dark mode: `Dark Mode Lite` applies its own dark theme, while `Force Dark Mode` relies on the browser's native automatic darkening feature. Use one or the other. Both can be used with a userscript manager on Safari or as a custom scriptlet in Brave. For Brave, uncomment the desired dark-mode rule below and replace `example.com` with the domains where you want it to run.
+
 ### Custom filter
 
 ```txt
 ! Scriptlets
+! Optional dark mode (enable one and replace example.com with the desired domains)
+! example.com##+js(user-dark-mode-lite.js)
+! example.com##+js(user-force-dark-mode.js)
 google.*##+js(user-redirect-google-maps.js)
 instagram.com##+js(user-redirect-instagram.js)
 reddit.com##+js(user-redirect-reddit.js)
